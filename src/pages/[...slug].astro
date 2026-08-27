@@ -1,5 +1,7 @@
 ---
 import Discord from "simple-icons-astro/Discord"
+import Pinterest from "simple-icons-astro/Pinterest"
+import Wikipedia from "simple-icons-astro/Wikipedia"
 import Youtube from "simple-icons-astro/Youtube"
 import Twitch from "simple-icons-astro/Twitch"
 import Github from "simple-icons-astro/Github"
@@ -70,6 +72,26 @@ export const steam: LinkEntry = {
   username: "TFJ5183",
 }
 
+// Pinterest
+export const pinterest: LinkEntry = {
+  slug: "pinterest",
+  icon: Pinterest,
+  name: "Pinterest",
+  target: "https://de.pinterest.com/tfj5183/",
+  username: "tfj5183",
+  hidden: true,
+}
+
+// Pinterest
+export const wikipedia: LinkEntry = {
+  slug: "wikipedia",
+  icon: Wikipedia,
+  name: "Wikipedia",
+  target: "https://en.wikipedia.org/wiki/User:Tfj_5183",
+  username: "Tfj 5183",
+  hidden: true,
+}
+
 // Discord server
 export const discordServer: LinkEntry = {
   slug: "discord-server",
@@ -95,6 +117,8 @@ export const links: LinkEntry[] = [
   github,
   instagram,
   steam,
+  pinterest,
+  wikipedia,
   discordServer,
   sourceCode,
 ]

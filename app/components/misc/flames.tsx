@@ -77,7 +77,7 @@ export default function Flames() {
             height="60%"
             fill="url(#gBottom)"
             opacity=".7"
-            style={{ mixBlendMode: "screen" }}
+            className="dark:mix-blend-screen"
           />
         </g>
         <g mask="url(#mRight)">
@@ -95,7 +95,7 @@ export default function Flames() {
             height="120%"
             fill="url(#gRight)"
             opacity=".7"
-            style={{ mixBlendMode: "screen" }}
+            className="dark:mix-blend-screen"
           />
         </g>
         <circle
@@ -103,10 +103,10 @@ export default function Flames() {
           cy="0"
           r="34%"
           fill="url(#gCorner)"
-          style={{ mixBlendMode: "screen" }}
+          className="dark:mix-blend-screen"
         />
       </svg>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_30%_38%,#050505_30%,rgba(5,5,5,.85)_55%,transparent_100%)]" />
+      <div className="hero-overlay pointer-events-none absolute inset-0" />
     </>
   )
 }

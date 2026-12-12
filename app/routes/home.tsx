@@ -81,7 +81,7 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#030303] text-white antialiased">
+    <div className="min-h-screen bg-background text-foreground antialiased">
       <div
         className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]"
         aria-hidden="true"
@@ -89,27 +89,27 @@ export default function Home() {
       <nav
         ref={nav}
         aria-label="Main navigation"
-        className="invisible fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-linear-to-b from-[#030303]/90 to-transparent px-6 py-5 opacity-0 sm:px-10"
+        className="invisible fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-linear-to-b from-background/90 to-transparent px-6 py-5 opacity-0 sm:px-10"
       >
         <a href="#top" className="text-xl font-black tracking-[-0.06em]">
           TFJ.
         </a>
-        <div className="flex gap-6 text-sm text-white/80">
-          <a href="#services" className="hover:text-white">
+        <div className="flex items-center gap-6 text-sm text-foreground/80">
+          <a href="#services" className="hover:text-foreground">
             Services
           </a>
-          <a href="#contact" className="hover:text-white">
+          <a href="#contact" className="hover:text-foreground">
             Contact
           </a>
           <ModeToggle/>
         </div>
       </nav>
       <section ref={hero} id="top" className="relative h-[240vh]">
-        <div className="sticky top-0 h-screen overflow-hidden bg-[#030303]">
-          <div ref={card} className="hero-card absolute inset-0 bg-[#050505]">
+        <div className="sticky top-0 h-screen overflow-hidden bg-background">
+          <div ref={card} className="hero-card absolute inset-0 bg-background text-foreground">
             <Flames />
             <div className="hero-content relative flex h-full flex-col justify-between">
-              <p className="self-end text-xs tracking-wide text-white/80">
+              <p className="self-end text-xs tracking-wide text-foreground/80">
                 thekoi.dev
               </p>
               <h1
@@ -118,19 +118,19 @@ export default function Home() {
               >
                 TFJ<span>.</span>
               </h1>
-              <p className="text-xs tracking-wide text-white/80">
+              <p className="text-xs tracking-wide text-foreground/80">
                 A personal Portfolio
               </p>
             </div>
           </div>
         </div>
       </section>
-      <main className="relative z-10 bg-[#030303]">
+      <main className="relative z-10 bg-background">
         <section className="mx-auto max-w-5xl px-6 py-32 sm:px-10 sm:py-44">
           <p className="max-w-3xl text-3xl leading-tight font-medium tracking-tight sm:text-5xl">
             We design identities for brands that look their best after dark.
           </p>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-white/60">
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/60">
             Drk. is a small branding studio. We work on logos, packaging and
             websites, and we keep the team small so you always talk to the
             people doing the work.
@@ -140,15 +140,15 @@ export default function Home() {
           id="services"
           className="mx-auto max-w-5xl px-6 pb-32 sm:px-10 sm:pb-44"
         >
-          <h2 className="text-sm text-white/60">What we make</h2>
-          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          <h2 className="text-sm text-foreground/60">What we make</h2>
+          <ul className="mt-6 divide-y divide-foreground/10 border-y border-foreground/10">
             {services.map(([name, description]) => (
               <li
                 key={name}
                 className="grid gap-2 py-8 sm:grid-cols-[1fr_2fr] sm:gap-10"
               >
                 <h3 className="text-2xl font-medium tracking-tight">{name}</h3>
-                <p className="text-white/60">{description}</p>
+                <p className="text-foreground/60">{description}</p>
               </li>
             ))}
           </ul>
@@ -162,12 +162,12 @@ export default function Home() {
             <Button
               asChild
               variant="link"
-              className="mt-8 h-auto p-0 text-lg font-normal text-white underline decoration-white/30 underline-offset-8 hover:decoration-white"
+              className="mt-8 h-auto p-0 text-lg font-normal text-foreground underline decoration-foreground/30 underline-offset-8 hover:decoration-foreground"
             >
               <a>via Discord or my other platforms</a>
             </Button>
-            <p className="mt-40 text-xs text-white/60">TFJ_5183.</p>
-            <a href="https://github.com/TFJ5183/thekoi-dev" target="_blank" className="mt-2 flex items-center gap-1 text-xs text-white/60">
+            <p className="mt-40 text-xs text-foreground/60">TFJ_5183.</p>
+            <a href="https://github.com/TFJ5183/thekoi-dev" target="_blank" className="mt-2 flex items-center gap-1 text-xs text-foreground/60">
               MIT (c) {new Date().getFullYear()}
               <ArrowUpRightIcon className="size-4" />
             </a>

@@ -159,7 +159,16 @@
   opacity: .7;
 }
 
+.hero-overlay {
+  background: radial-gradient(ellipse 65% 55% at 30% 38%, var(--background) 30%, color-mix(in oklch, var(--background) 85%, transparent) 55%, transparent 100%);
+}
+
 .contact-glow {
+  background: radial-gradient(ellipse 85% 70% at 50% 100%, var(--flame-red), transparent);
+  opacity: .45;
+}
+
+.dark .contact-glow {
   background: radial-gradient(ellipse 75% 45% at 50% 110%, var(--flame-red), transparent);
   opacity: .6;
 }

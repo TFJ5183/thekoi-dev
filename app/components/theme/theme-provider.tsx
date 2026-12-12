@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react"
 
 type Theme = "dark" | "light" | "system"
+type FlameColor = "fire" | "blue" | "violet" | "green" | "golden" | "blue-purple"
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -11,11 +12,15 @@ type ThemeProviderProps = {
 type ThemeProviderState = {
   theme: Theme
   setTheme: (theme: Theme) => void
+  flameColor: FlameColor
+  setFlameColor: (color: FlameColor) => void
 }
 
 const initialState: ThemeProviderState = {
   theme: "system",
   setTheme: () => null,
+  flameColor: "fire",
+  setFlameColor: () => null,
 }
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
@@ -27,6 +32,22 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme)
+  const [flameColor, setFlameColor] = useState<FlameColor>("fire")
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("flame-color")
+      if (stored === "fire" || stored === "blue" || stored === "violet" || stored === "green" || stored === "golden" || stored === "blue-purple") {
+        setFlameColor(stored)
+      }
+    } catch {
+      // Storage can be unavailable in private browsing or restricted contexts.
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.flameColor = flameColor
+  }, [flameColor])
 
   useEffect(() => {
     try {
@@ -57,6 +78,15 @@ export function ThemeProvider({
 
   const value = {
     theme,
+    flameColor,
+    setFlameColor: (color: FlameColor) => {
+      try {
+        window.localStorage.setItem("flame-color", color)
+      } catch {
+        // Keep the selected color active even when storage is unavailable.
+      }
+      setFlameColor(color)
+    },
     setTheme: (theme: Theme) => {
       try {
         window.localStorage.setItem(storageKey, theme)

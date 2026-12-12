@@ -2,8 +2,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { Link } from "react-router"
 import Flames from "~/components/misc/flames"
-import { FlameColorToggle } from "~/components/theme/flame-color-toggle"
-import { ModeToggle } from "~/components/theme/mode-toggle"
+import UltimateThemeMenu from "~/components/theme/ulimate-theme-menu"
 import { Button } from "~/components/ui/button"
 import CopyButton from "~/components/ui/copy-button"
 import { discord } from "~/routes/socials"
@@ -85,13 +84,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <div
-        className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]"
-        aria-hidden="true"
-      />
+      <div className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]" />
+      {/* Header */}
       <nav
         ref={nav}
-        aria-label="Main navigation"
         className="invisible fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-linear-to-b from-background/90 to-transparent px-4 py-5 opacity-0 sm:px-10"
       >
         <a href="#top" className="text-xl font-black tracking-[-0.06em]">
@@ -108,8 +104,7 @@ export default function Home() {
             Example
           </Link>
           <div className="flex items-center gap-2">
-            <FlameColorToggle />
-            <ModeToggle />
+            <UltimateThemeMenu />
           </div>
         </div>
       </nav>
@@ -122,8 +117,10 @@ export default function Home() {
             <Flames />
             <div className="hero-content relative flex h-full flex-col justify-between">
               <div className="flex items-center justify-between gap-4">
-                <FlameColorToggle />
-                <p className="text-xs tracking-wide text-foreground/80">thekoi.dev</p>
+                <UltimateThemeMenu />
+                <p className="text-xs tracking-wide text-foreground/80">
+                  thekoi.dev
+                </p>
               </div>
               <h1
                 ref={word}

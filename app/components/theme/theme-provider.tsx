@@ -1,7 +1,19 @@
 import { createContext, useContext, useEffect, useState } from "react"
 
-type Theme = "dark" | "light" | "system"
-type FlameColor = "fire" | "blue" | "violet" | "green" | "golden" | "blue-purple"
+// Theme typ
+export const Theme = ["dark", "light", "system"] as const
+export type Theme = (typeof Theme)[number]
+
+// Flame color typ
+export const FlameColor = [
+  "fire",
+  "blue",
+  "violet",
+  "green",
+  "golden",
+  "blue-purple",
+] as const
+export type FlameColor = (typeof FlameColor)[number]
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -16,6 +28,7 @@ type ThemeProviderState = {
   setFlameColor: (color: FlameColor) => void
 }
 
+// Inital state
 const initialState: ThemeProviderState = {
   theme: "system",
   setTheme: () => null,
@@ -23,8 +36,10 @@ const initialState: ThemeProviderState = {
   setFlameColor: () => null,
 }
 
+// Context
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
+// Provider
 export function ThemeProvider({
   children,
   defaultTheme = "system",
@@ -34,21 +49,30 @@ export function ThemeProvider({
   const [theme, setTheme] = useState<Theme>(defaultTheme)
   const [flameColor, setFlameColor] = useState<FlameColor>("fire")
 
+  // On load
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem("flame-color")
-      if (stored === "fire" || stored === "blue" || stored === "violet" || stored === "green" || stored === "golden" || stored === "blue-purple") {
-        setFlameColor(stored)
-      }
-    } catch {
-      // Storage can be unavailable in private browsing or restricted contexts.
+    const storage = window.localStorage
+
+    // Storage is unavailable
+    if (!storage) {
+      return
+    }
+
+    // Gets saved color
+    const stored = storage.getItem("flame-color")
+
+    // Is a color
+    if (isFlameColor(stored)) {
+      setFlameColor(stored)
     }
   }, [])
 
+  // Applies flame color
   useEffect(() => {
     document.documentElement.dataset.flameColor = flameColor
   }, [flameColor])
 
+  // Saves theme
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(storageKey)
@@ -66,7 +90,9 @@ export function ThemeProvider({
     const media = window.matchMedia("(prefers-color-scheme: dark)")
     const applyTheme = () => {
       root.classList.remove("light", "dark")
-      root.classList.add(theme === "system" ? (media.matches ? "dark" : "light") : theme)
+      root.classList.add(
+        theme === "system" ? (media.matches ? "dark" : "light") : theme
+      )
     }
 
     applyTheme()
@@ -111,4 +137,8 @@ export const useTheme = () => {
     throw new Error("useTheme must be used within a ThemeProvider")
 
   return context
+}
+
+const isFlameColor = (value: string | null): value is FlameColor => {
+  return value !== null && (FlameColor as readonly string[]).includes(value)
 }

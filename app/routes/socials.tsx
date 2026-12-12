@@ -131,10 +131,7 @@ export const portfolioLinks: LinkEntry[] = [
 export default function Page() {
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
-      <div
-        className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]"
-        aria-hidden="true"
-      />
+      <div className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]" />
       <PageHero title="My socials" label="In case you are looking for me" />
       <main className="mx-auto max-w-5xl px-6 py-24 sm:px-10 sm:py-32">
         <p className="max-w-3xl text-3xl leading-tight font-medium tracking-tight sm:text-5xl">

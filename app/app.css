@@ -7,6 +7,14 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+    /* Change these colors to recolor the hero flames and contact glow. */
+    --flame-deep: #6a0a14;
+    --flame-dark: #b3131f;
+    --flame-red: #e3202c;
+    --flame-orange: #ff4d1f;
+    --flame-warm: #ff7a1f;
+    --flame-yellow: #ffb21f;
+    --flame-highlight: #ffc233;
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -131,4 +139,32 @@
   html {
     @apply font-sans;
     }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -.45'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.hero-card {
+  clip-path: inset(max(16px, 6vh) max(16px, 4vw) round 28px);
+}
+
+.hero-content {
+  padding: calc(max(16px, 6vh) + 1.5rem) calc(max(16px, 4vw) + 1.5rem);
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse at 15% 100%, var(--flame-red), transparent 55%),
+    radial-gradient(ellipse at 100% 10%, var(--flame-yellow), transparent 50%);
+  opacity: .7;
+}
+
+.contact-glow {
+  background: radial-gradient(ellipse 75% 45% at 50% 110%, var(--flame-red), transparent);
+  opacity: .6;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -4,14 +4,15 @@ import { Link } from "react-router"
 import Flames from "~/components/misc/flames"
 import { ModeToggle } from "~/components/theme/mode-toggle"
 import { Button } from "~/components/ui/button"
+import CopyButton from "~/components/ui/copy-button"
+import { discord } from "~/routes/socials"
 
 export function meta() {
   return [
-    { title: "Drk. — Branding Studio" },
+    { title: "The koi [dot] dev" },
     {
       name: "description",
-      content:
-        "Drk. designs identities for brands that look their best after dark.",
+      content: "TheKoiDotDevs aka TFJs own corner of the internet (Portfolio)",
     },
   ]
 }
@@ -105,12 +106,15 @@ export default function Home() {
           <Link to="/example" className="hover:text-foreground">
             Example
           </Link>
-          <ModeToggle/>
+          <ModeToggle />
         </div>
       </nav>
       <section ref={hero} id="top" className="relative h-[240vh]">
         <div className="sticky top-0 h-screen overflow-hidden bg-background">
-          <div ref={card} className="hero-card absolute inset-0 bg-background text-foreground">
+          <div
+            ref={card}
+            className="hero-card absolute inset-0 bg-background text-foreground"
+          >
             <Flames />
             <div className="hero-content relative flex h-full flex-col justify-between">
               <p className="self-end text-xs tracking-wide text-foreground/80">
@@ -163,15 +167,27 @@ export default function Home() {
             <h2 className="text-4xl leading-none font-black tracking-tighter sm:text-7xl">
               Say hi
             </h2>
-            <Button
-              asChild
-              variant="link"
-              className="mt-8 h-auto p-0 text-lg font-normal text-foreground underline decoration-foreground/30 underline-offset-8 hover:decoration-foreground"
-            >
-              <a>via Discord or my other platforms</a>
-            </Button>
+            <p className="mt-8 flex max-w-xl items-center text-base leading-relaxed text-foreground/60">
+              preferably via Discord (
+              <CopyButton
+                content={discord.username ?? "*ERROR*"}
+                variant="ghost"
+                size="sm"
+              >
+                {discord.username}
+              </CopyButton>
+              ) or my other{" "}
+              <Link to="/socials">
+                <Button variant="link">other platforms</Button>
+              </Link>
+            </p>
+
             <p className="mt-40 text-xs text-foreground/60">TFJ_5183.</p>
-            <a href="https://github.com/TFJ5183/thekoi-dev" target="_blank" className="mt-2 flex items-center gap-1 text-xs text-foreground/60">
+            <a
+              href="https://github.com/TFJ5183/thekoi-dev"
+              target="_blank"
+              className="mt-2 flex items-center gap-1 text-xs text-foreground/60"
+            >
               MIT (c) {new Date().getFullYear()}
               <ArrowUpRightIcon className="size-4" />
             </a>

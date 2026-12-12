@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
+import { Link } from "react-router"
 import Flames from "~/components/misc/flames"
 import { ModeToggle } from "~/components/theme/mode-toggle"
 import { Button } from "~/components/ui/button"
@@ -101,6 +102,9 @@ export default function Home() {
           <a href="#contact" className="hover:text-foreground">
             Contact
           </a>
+          <Link to="/example" className="hover:text-foreground">
+            Example
+          </Link>
           <ModeToggle/>
         </div>
       </nav>

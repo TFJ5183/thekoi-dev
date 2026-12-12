@@ -2,7 +2,6 @@
 import "@/styles/global.css"
 import ClientRouter from "astro/components/ClientRouter.astro"
 import { Font } from "astro:assets"
-import Footer from "@/components/custom/footer.astro"
 
 // Props typ
 interface Props {
@@ -35,8 +34,8 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle
     <div class="fixed inset-0 -z-10 overflow-hidden">
       <img
         alt="background"
-        src="/backgrounds/bar.png"
-        class="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center blur-xs select-none"
+        src="/lel.png"
+        class="absolute inset-0 h-full w-full object-cover object-[70%_center] blur-xs select-none md:object-center"
       />
       <div
         class="absolute inset-0 bg-linear-to-r from-black to-black/10 md:to-transparent lg:via-black/25"
@@ -47,16 +46,9 @@ const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle
     <!-- Client-side router -->
     <ClientRouter />
 
-    <div class="relative flex min-h-screen flex-col">
+    <main class="relative w-screen">
       {/* Page content */}
-      <main class="relative flex flex-1 flex-col justify-center">
-        <div class="px-4 py-12 md:px-20">
-          <slot />
-        </div>
-      </main>
-
-      <!-- Footer -->
-      <Footer />
-    </div>
+      <slot />
+    </main>
   </body>
 </html>

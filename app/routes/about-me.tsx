@@ -1,5 +1,5 @@
 import { cn } from "cn"
-import { ChevronLeftIcon, HomeIcon } from "lucide-react"
+import { ArrowUpRightIcon, ChevronLeftIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 import PageLayout from "~/components/layout/page-layout"
@@ -9,12 +9,16 @@ import PageTitle from "~/components/typography/page-title"
 import Paragraph from "~/components/typography/paragraph"
 import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
 import ParagraphTitle from "~/components/typography/paragraph-title"
-import { Button } from "~/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "~/components/ui/collapsible"
+
+// Page meta
+export function meta() {
+  return [{ title: "About me | The koi [dot] dev" }]
+}
 
 // Favorite games
 const games: Favorite[] = [
@@ -110,14 +114,52 @@ export default function Page() {
         {/* TLDR */}
         <ParagraphTitle>TL;DR</ParagraphTitle>
         <Paragraph>
-          Just a random internet user with a strong interest in
-          coding, Minecraft and Cyberpunk.
+          Software developer from Germany with bad humor and a strong interst in
+          science fiction.
         </Paragraph>
 
         {/* More detailed */}
-        <ParagraphTitle>More detailed</ParagraphTitle>
+        <ParagraphTitle>A little more about me</ParagraphTitle>
         <Paragraph>
-          Hi, I am TFJ, a passionate developer and student from Germany.
+          Hi, I am TFJ (or TFJ5183 depending on the platform, sometimes TFJ2021
+          and no I am not born 2021), Ive picked up programming because i wanted
+          to create a minecraft project with a custom plugin. 3 Years later and
+          I work as Software developer (as a trainee for now).
+        </Paragraph>
+        <Paragraph>
+          I'm known for bad/dark humor and fun facts in my private environment.
+        </Paragraph>
+
+        {/* What I do/Projects */}
+        <ParagraphSubTitle>What I do</ParagraphSubTitle>
+        <Paragraph>
+          I spend most of my creative time writing software. And I do a lot
+          side-projects that may or may not never see the light of day. I try to
+          contribute to open-source projects from time to time.
+        </Paragraph>
+        <Paragraph>
+          Want to see what I've been working on? Take a look at my{" "}
+          <Link to="/projects" className="underline underline-offset-4">
+            projects
+          </Link>
+          .
+        </Paragraph>
+
+        {/* Designing */}
+        <ParagraphSubTitle>Beyond the code</ParagraphSubTitle>
+        <Paragraph>
+          Sometimes when I'm not coding a do a bit of desiging. This website
+          could be example. The most intense i've did was Minecraft texture
+          packs (very insane IK). But for real, create small designs for own
+          projects and try something in{" "}
+          <a
+            href="https://caddis.app"
+            target="_blank"
+            className="inline-flex items-center gap-1 underline underline-offset-4"
+          >
+            CADDIS
+            <ArrowUpRightIcon className="size-4"/>
+          </a>
         </Paragraph>
 
         {/* Favorites */}
@@ -126,14 +168,6 @@ export default function Page() {
           <FavoriteGroup title="Games" items={games} />
           <FavoriteGroup title="Movies" items={movies} />
         </div>
-
-        {/* Back home */}
-        <Link to="/">
-          <Button variant="link">
-            <HomeIcon />
-            Back to home
-          </Button>
-        </Link>
       </main>
     </PageLayout>
   )

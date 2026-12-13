@@ -84,7 +84,7 @@ export default function Home() {
   }, [])
 
   return (
-    <PageLayout>
+    <PageLayout endOfPage={false}>
       {/* Header */}
       <nav
         ref={nav}
@@ -100,8 +100,11 @@ export default function Home() {
           <a href="#contact" className="hover:text-foreground">
             Contact
           </a>
-          <Link to="/example" className="hover:text-foreground">
-            Example
+          <Link to="/about-me" className="hover:text-foreground">
+            About
+          </Link>
+          <Link to="/projects" className="hover:text-foreground">
+            Projects
           </Link>
           <div className="flex items-center gap-2">
             <UltimateThemeMenu />
@@ -165,7 +168,6 @@ export default function Home() {
           </ul>
         </section>
         <section id="contact" className="relative overflow-hidden">
-          <div className="contact-glow pointer-events-none absolute inset-0" />
           <div className="relative mx-auto max-w-5xl px-6 py-32 sm:px-10 sm:py-44">
             <h2 className="text-4xl leading-none font-black tracking-tighter sm:text-7xl">
               Say hi

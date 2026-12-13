@@ -5,4 +5,5 @@ export default [
   route("example", "routes/example.tsx"),
   route("socials", "routes/socials.tsx"),
   route("about-me", "routes/about-me.tsx"),
+  route("projects", "routes/projects.tsx"),
 ] satisfies RouteConfig

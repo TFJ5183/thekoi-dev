@@ -12,11 +12,7 @@ export default function PageContainer({
 }): React.JSX.Element {
   return (
     <main
-      className={cn(
-        "relative mx-auto w-7xl px-6",
-        top && "pt-32",
-        className
-      )}
+      className={cn("relative mx-auto w-7xl px-6", top && "pt-32", className)}
     >
       {children}
     </main>

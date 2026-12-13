@@ -2,9 +2,11 @@ import { cn } from "cn"
 import { ArrowUpRightIcon, ChevronLeftIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
+import Footer from "~/components/layout/footer"
 import PageLayout from "~/components/layout/page-layout"
 import FavoriteCard, { type Favorite } from "~/components/misc/favorite-card"
 import PageHero from "~/components/misc/page-hero"
+import PageContainer from "~/components/typography/page-container"
 import PageTitle from "~/components/typography/page-title"
 import Paragraph from "~/components/typography/paragraph"
 import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
@@ -98,11 +100,13 @@ function FavoriteGroup({ title, items }: { title: string; items: Favorite[] }) {
 export default function Page() {
   return (
     <PageLayout>
+      {/* Hero */}
       <PageHero
         title="About me"
         label="In case you want to know more about me ;)"
       />
-      <main className="mx-auto max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
+      {/* Page container */}
+      <PageContainer top>
         {/* Title */}
         <PageTitle>Someone on the internet.</PageTitle>
         <Paragraph>
@@ -111,7 +115,7 @@ export default function Page() {
           way I think and create.
         </Paragraph>
 
-        {/* TLDR */}
+        {/* TL;DR */}
         <ParagraphTitle>TL;DR</ParagraphTitle>
         <Paragraph>
           Software developer from Germany with bad humor and a strong interst in
@@ -139,7 +143,7 @@ export default function Page() {
         </Paragraph>
         <Paragraph>
           Want to see what I've been working on? Take a look at my{" "}
-          <Link to="/projects" className="underline underline-offset-4">
+          <Link to="/projects" className="simple-link">
             projects
           </Link>
           .
@@ -155,10 +159,10 @@ export default function Page() {
           <a
             href="https://caddis.app"
             target="_blank"
-            className="inline-flex items-center gap-1 underline underline-offset-4"
+            className="inline-flex items-center gap-1 simple-link"
           >
             CADDIS
-            <ArrowUpRightIcon className="size-4"/>
+            <ArrowUpRightIcon className="size-4" />
           </a>
         </Paragraph>
 
@@ -168,7 +172,9 @@ export default function Page() {
           <FavoriteGroup title="Games" items={games} />
           <FavoriteGroup title="Movies" items={movies} />
         </div>
-      </main>
+      </PageContainer>
+      {/* Footer */}
+      <Footer />
     </PageLayout>
   )
 }

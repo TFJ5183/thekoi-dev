@@ -43,6 +43,11 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Custom utilities */
+@utility simple-link {
+  @apply underline underline-offset-4;
+}
+
 /* Fire flame color */
 [data-flame-color="fire"] {
   --flame-deep: #6a0a14;

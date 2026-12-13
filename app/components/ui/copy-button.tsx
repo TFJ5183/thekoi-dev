@@ -16,7 +16,7 @@ type CopyButtonProps = VariantProps<typeof buttonVariants> &
     children?: React.ReactNode
     disabled?: boolean
     className?: string
-}
+  }
 
 export default function CopyButton({
   variant = "default",

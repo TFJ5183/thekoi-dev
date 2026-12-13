@@ -11,8 +11,8 @@ export default function PageTitle({
   return (
     <h3
       className={cn(
-        className,
-        "max-w-3xl text-6xl leading-tight font-medium tracking-tight"
+        "max-w-3xl text-6xl leading-tight font-medium tracking-tight",
+        className
       )}
     >
       {children}

@@ -5,13 +5,11 @@ import { Button } from "~/components/ui/button"
 
 export default function EndOfPage(): React.JSX.Element {
   return (
-    <div className="flex flex-col gap-2 items-center justify-between">
-
-
+    <div className="mt-auto flex flex-col items-center justify-between gap-2">
       <Link to="/">
         <Button variant="link">
           <HomeIcon />
-          Back to home
+          Back home
         </Button>
       </Link>
     </div>

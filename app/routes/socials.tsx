@@ -9,8 +9,12 @@ import {
   SiYoutube,
 } from "@icons-pack/react-simple-icons"
 import { ArrowUpRightIcon } from "lucide-react"
-import { Link } from "react-router"
+import Footer from "~/components/layout/footer"
+import PageLayout from "~/components/layout/page-layout"
 import PageHero from "~/components/misc/page-hero"
+import PageContainer from "~/components/typography/page-container"
+import PageTitle from "~/components/typography/page-title"
+import Paragraph from "~/components/typography/paragraph"
 import CopyButton from "~/components/ui/copy-button"
 
 // Link entry typ
@@ -129,20 +133,25 @@ export const portfolioLinks: LinkEntry[] = [
   sourceCode,
 ]
 
+// Page meta
+export function meta() {
+  return [{ title: "My socials | The koi [dot] dev" }]
+}
+
+// Page
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
-      <div className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]" />
+    <PageLayout>
+      {/* Hero */}
       <PageHero title="My socials" label="In case you are looking for me" />
-      <main className="mx-auto max-w-5xl px-6 py-24 sm:px-10 sm:py-32">
-        <p className="max-w-3xl text-3xl leading-tight font-medium tracking-tight sm:text-5xl">
-          Elsewhere on the internet.
-        </p>
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/60">
+      {/* Top */}
+      <PageContainer top>
+        <PageTitle>Elsewhere on the internet.</PageTitle>
+        <Paragraph>
           From works-in-progress to random ideas and everyday updates - here are
           all the places you can find me, see what I’m up to, or say hello.
-        </p>
-
+        </Paragraph>
+        {/* Content */}
         <div className="mt-8 divide-y divide-foreground/10 border-y border-foreground/10">
           {portfolioLinks
             .filter((link) => !link.hidden)
@@ -186,21 +195,17 @@ export default function Page() {
                     target="_blank"
                     className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-all hover:bg-foreground/6 hover:text-foreground"
                   >
-                    <span className="hidden sm:inline">Visit</span>
+                    <span className="inline">Visit</span>
                     <ArrowUpRightIcon className="size-4 transition-transform duration-200 [*:hover>&]:translate-x-0.5 [*:hover>&]:-translate-y-0.5" />
                   </a>
                 </div>
               </div>
             ))}
         </div>
+      </PageContainer>
 
-        <Link
-          to="/"
-          className="mt-12 inline-block text-sm underline underline-offset-8"
-        >
-          Back to home
-        </Link>
-      </main>
-    </div>
+      {/* Footer */}
+      <Footer />
+    </PageLayout>
   )
 }

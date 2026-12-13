@@ -1,13 +1,18 @@
-import { ArrowUpRightIcon } from "lucide-react"
+import { DotIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { Link } from "react-router"
+import Footer from "~/components/layout/footer"
 import PageLayout from "~/components/layout/page-layout"
 import Flames from "~/components/misc/flames"
 import UltimateThemeMenu from "~/components/theme/ulimate-theme-menu"
-import { Button } from "~/components/ui/button"
+import PageContainer from "~/components/typography/page-container"
+import PageTitle from "~/components/typography/page-title"
+import Paragraph from "~/components/typography/paragraph"
+import ParagraphTitle from "~/components/typography/paragraph-title"
 import CopyButton from "~/components/ui/copy-button"
 import { discord } from "~/routes/socials"
 
+// Meta
 export function meta() {
   return [
     { title: "The koi [dot] dev" },
@@ -84,7 +89,7 @@ export default function Home() {
   }, [])
 
   return (
-    <PageLayout endOfPage={false}>
+    <PageLayout>
       {/* Header */}
       <nav
         ref={nav}
@@ -94,14 +99,11 @@ export default function Home() {
           TFJ.
         </a>
         <div className="flex items-center gap-2 text-xs text-foreground/80 sm:gap-6 sm:text-sm">
-          <a href="#services" className="hover:text-foreground">
-            Services
-          </a>
-          <a href="#contact" className="hover:text-foreground">
-            Contact
-          </a>
           <Link to="/about-me" className="hover:text-foreground">
             About
+          </Link>
+          <Link to="/socials" className="hover:text-foreground">
+            Socials
           </Link>
           <Link to="/projects" className="hover:text-foreground">
             Projects
@@ -112,6 +114,7 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Hero */}
       <section ref={hero} id="top" className="relative h-[240vh]">
         <div className="sticky top-0 h-screen overflow-hidden bg-background">
           <div
@@ -139,22 +142,24 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <main className="relative z-10 bg-background">
-        <section className="mx-auto max-w-5xl px-6 py-32 sm:px-10 sm:py-44">
-          <p className="max-w-3xl text-3xl leading-tight font-medium tracking-tight sm:text-5xl">
+
+      {/* Page content */}
+      <PageContainer top>
+        {/* Hero */}
+        <section id="hero">
+          <PageTitle>
             We design identities for brands that look their best after dark.
-          </p>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/60">
+          </PageTitle>
+          <Paragraph>
             Drk. is a small branding studio. We work on logos, packaging and
             websites, and we keep the team small so you always talk to the
             people doing the work.
-          </p>
+          </Paragraph>
         </section>
-        <section
-          id="services"
-          className="mx-auto max-w-5xl px-6 pb-32 sm:px-10 sm:pb-44"
-        >
-          <h2 className="text-sm text-foreground/60">What we make</h2>
+
+        {/* Services */}
+        <section id="services">
+          <ParagraphTitle>What we make</ParagraphTitle>
           <ul className="mt-6 divide-y divide-foreground/10 border-y border-foreground/10">
             {services.map(([name, description]) => (
               <li
@@ -167,38 +172,38 @@ export default function Home() {
             ))}
           </ul>
         </section>
-        <section id="contact" className="relative overflow-hidden">
-          <div className="relative mx-auto max-w-5xl px-6 py-32 sm:px-10 sm:py-44">
-            <h2 className="text-4xl leading-none font-black tracking-tighter sm:text-7xl">
-              Say hi
-            </h2>
-            <p className="mt-8 flex max-w-xl items-center text-base leading-relaxed text-foreground/60">
-              preferably via Discord (
-              <CopyButton
-                content={discord.username ?? "*ERROR*"}
-                variant="ghost"
-                size="sm"
-              >
-                {discord.username}
-              </CopyButton>
-              ) or my other{" "}
-              <Link to="/socials">
-                <Button variant="link">other platforms</Button>
-              </Link>
-            </p>
 
-            <p className="mt-40 text-xs text-foreground/60">TFJ_5183.</p>
-            <a
-              href="https://github.com/TFJ5183/thekoi-dev"
-              target="_blank"
-              className="mt-2 flex items-center gap-1 text-xs text-foreground/60"
+        {/* Contact */}
+        <section id="contact">
+          <ParagraphTitle>Say hi</ParagraphTitle>
+          <Paragraph>
+            happily via Discord (
+            <CopyButton
+              content={discord.username ?? "*ERROR*"}
+              variant="ghost"
+              size="sm"
             >
-              MIT (c) {new Date().getFullYear()}
-              <ArrowUpRightIcon className="size-4" />
-            </a>
-          </div>
+              {discord.username}
+            </CopyButton>
+            ) or on{" "}
+            <Link to="/socials" className="simple-link">
+              other platforms
+            </Link>
+          </Paragraph>
         </section>
-      </main>
+      </PageContainer>
+
+      {/* Footer */}
+      <Footer>
+        <Paragraph>TFJ_5183.</Paragraph>
+        <Paragraph className="flex gap-2">
+          <span>MIT (c) {new Date().getFullYear()}</span>
+          <DotIcon />
+          <Link to="/" className="simple-link">
+            References
+          </Link>
+        </Paragraph>
+      </Footer>
     </PageLayout>
   )
 }

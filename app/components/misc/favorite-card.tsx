@@ -16,7 +16,7 @@ export default function FavoriteCard({
   image,
 }: Favorite) {
   return (
-    <Card className="w-full gap-0 overflow-hidden rounded-2xl py-0 shadow-none hover:scale-102 transition">
+    <Card className="w-full gap-0 overflow-hidden rounded-2xl py-0 shadow-none transition hover:scale-102">
       {/* Artwork + title */}
       <div className="relative isolate flex aspect-video flex-col justify-end bg-zinc-950 text-white">
         <img

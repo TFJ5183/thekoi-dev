@@ -70,6 +70,9 @@ const FlameColorMeta: FlameColorMetaTyp = {
   "blue-purple": {
     display: "Blue-Purple",
   },
+  "ice-blue": {
+    display: "Ice Blue",
+  },
 }
 
 export default function UltimateThemeMenu() {

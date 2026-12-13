@@ -12,6 +12,7 @@ export const FlameColor = [
   "green",
   "golden",
   "blue-purple",
+  "ice-blue",
 ] as const
 export type FlameColor = (typeof FlameColor)[number]
 

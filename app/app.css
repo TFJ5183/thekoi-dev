@@ -77,6 +77,17 @@
   --flame-main: #3026a2;
 }
 
+[data-flame-color="ice-blue"] {
+  --flame-deep: #213b70;
+  --flame-dark: #4a70ad;
+  --flame-red: #719ddd;
+  --flame-orange: #91c8eb;
+  --flame-warm: #b7e5f4;
+  --flame-yellow: #daf6fa;
+  --flame-highlight: #f7fdff;
+  --flame-main: #91c8eb;
+}
+
 [data-flame-color="blue"] {
   --flame-deep: #071b60;
   --flame-dark: #123aa8;

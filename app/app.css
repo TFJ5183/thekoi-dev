@@ -61,14 +61,14 @@
 }
 
 [data-flame-color="golden"] {
-  --flame-deep: #704000;
-  --flame-dark: #a96800;
-  --flame-red: #d99500;
-  --flame-orange: #efb600;
-  --flame-warm: #ffd02a;
-  --flame-yellow: #ffe66b;
-  --flame-highlight: #fff3ae;
-  --flame-main: #efb600;
+  --flame-deep: #2c120e;
+  --flame-dark: #8c2a17;
+  --flame-red: #dd4a24;
+  --flame-orange: #ea6526;
+  --flame-warm: #e88d2a;
+  --flame-yellow: #deb056;
+  --flame-highlight: #f2dcab;
+  --flame-main: #e88d2a;
 }
 
 [data-flame-color="blue-purple"] {

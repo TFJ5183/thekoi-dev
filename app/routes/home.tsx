@@ -1,6 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { Link } from "react-router"
+import PageLayout from "~/components/layout/page-layout"
 import Flames from "~/components/misc/flames"
 import UltimateThemeMenu from "~/components/theme/ulimate-theme-menu"
 import { Button } from "~/components/ui/button"
@@ -83,8 +84,7 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
-      <div className="grain pointer-events-none fixed inset-0 z-50 opacity-[.15]" />
+    <PageLayout>
       {/* Header */}
       <nav
         ref={nav}
@@ -108,6 +108,7 @@ export default function Home() {
           </div>
         </div>
       </nav>
+
       <section ref={hero} id="top" className="relative h-[240vh]">
         <div className="sticky top-0 h-screen overflow-hidden bg-background">
           <div
@@ -196,6 +197,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-    </div>
+    </PageLayout>
   )
 }

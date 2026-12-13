@@ -75,6 +75,7 @@ export const steam: LinkEntry = {
   name: "Steam",
   target: "https://steamcommunity.com/profiles/76561199250833995/",
   username: "TFJ5183",
+  hidden: true,
 }
 
 // Pinterest
@@ -101,7 +102,7 @@ export const wikipedia: LinkEntry = {
 export const discordServer: LinkEntry = {
   slug: "discord-server",
   icon: SiDiscord,
-  name: "Discord Server",
+  name: "Discord Server (German)",
   target: "https://discord.gg/PzRH4skZSF",
 }
 

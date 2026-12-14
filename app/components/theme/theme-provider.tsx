@@ -19,6 +19,7 @@ export type FlameColor = (typeof FlameColor)[number]
 type ThemeProviderProps = {
   children: React.ReactNode
   defaultTheme?: Theme
+  defaultFlameColor?: FlameColor
   storageKey?: string
 }
 
@@ -44,27 +45,23 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 export function ThemeProvider({
   children,
   defaultTheme = "system",
+  defaultFlameColor = "fire",
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme)
-  const [flameColor, setFlameColor] = useState<FlameColor>("fire")
+  const [flameColor, setFlameColor] = useState<FlameColor>(defaultFlameColor)
 
   // On load
   useEffect(() => {
-    const storage = window.localStorage
-
-    // Storage is unavailable
-    if (!storage) {
-      return
-    }
-
-    // Gets saved color
-    const stored = storage.getItem("flame-color")
-
-    // Is a color
-    if (isFlameColor(stored)) {
-      setFlameColor(stored)
+    try {
+      const stored = window.localStorage.getItem("flame-color")
+      if (isFlameColor(stored)) {
+        setFlameColor(stored)
+        document.cookie = `flame-color=${stored}; path=/; max-age=31536000; SameSite=Lax`
+      }
+    } catch {
+      // Storage is unavailable
     }
   }, [])
 
@@ -79,6 +76,7 @@ export function ThemeProvider({
       const stored = window.localStorage.getItem(storageKey)
       if (stored === "light" || stored === "dark" || stored === "system") {
         setTheme(stored)
+        document.cookie = `${storageKey}=${stored}; path=/; max-age=31536000; SameSite=Lax`
       }
     } catch {
       // Storage can be unavailable in private browsing or restricted contexts.
@@ -109,6 +107,7 @@ export function ThemeProvider({
     setFlameColor: (color: FlameColor) => {
       try {
         window.localStorage.setItem("flame-color", color)
+        document.cookie = `flame-color=${color}; path=/; max-age=31536000; SameSite=Lax`
       } catch {
         // Keep the selected color active even when storage is unavailable.
       }
@@ -117,6 +116,7 @@ export function ThemeProvider({
     setTheme: (theme: Theme) => {
       try {
         window.localStorage.setItem(storageKey, theme)
+        document.cookie = `${storageKey}=${theme}; path=/; max-age=31536000; SameSite=Lax`
       } catch {
         // Keep the selected theme active even when storage is unavailable.
       }

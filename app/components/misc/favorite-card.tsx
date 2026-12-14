@@ -30,7 +30,7 @@ export default function FavoriteCard({
           <h3 className="text-2xl leading-none font-black tracking-[-0.06em] sm:text-3xl">
             {title}
           </h3>
-          <p className="mt-2 text-sm text-zinc-300">{tagline}</p>
+          <p className="mt-2 text-sm text-zinc-300 italic">{tagline}</p>
         </div>
       </div>
 

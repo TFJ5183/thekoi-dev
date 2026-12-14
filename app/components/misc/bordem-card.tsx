@@ -3,7 +3,6 @@
 import { RefreshCw } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
 import {
@@ -74,26 +73,17 @@ export function BoredomCard() {
 
           <Item
             variant="outline"
-            className="h-full min-w-0 rounded-xs border-0 border-l-3"
+            className="h-full min-w-0 rounded-xs border-0 border-l-3 border-flame-main"
           >
             <ItemContent>
               {loading ? (
-                <ItemTitle>Finding something productive...</ItemTitle>
+                <ItemDescription>
+                  Finding something productive...
+                </ItemDescription>
               ) : (
-                <>
-                  <ItemTitle>
-                    {activity?.activity ?? "Nothing to do. Literally."}
-                  </ItemTitle>
-
-                  {activity && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <Badge variant="outline">{activity.type}</Badge>
-                      <Badge variant="outline">
-                        {activity.participants} participant(s)
-                      </Badge>
-                    </div>
-                  )}
-                </>
+                <ItemDescription>
+                  {activity?.activity ?? "Nothing to do. Literally."}
+                </ItemDescription>
               )}
             </ItemContent>
           </Item>
@@ -105,12 +95,12 @@ export function BoredomCard() {
 
           <Item
             variant="outline"
-            className="h-full min-w-0 rounded-xs border-0 border-l-3 border-flame-main"
+            className="h-full min-w-0 rounded-xs border-0 border-l-3"
           >
             <ItemContent>
-              <ItemTitle>
+              <ItemDescription>
                 {loading ? "Preparing your rejection..." : no || "No."}
-              </ItemTitle>
+              </ItemDescription>
             </ItemContent>
           </Item>
         </div>

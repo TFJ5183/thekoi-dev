@@ -11,7 +11,7 @@ export default function ParagraphTitle({
   return (
     <h4
       className={cn(
-        "mt-16 max-w-3xl text-4xl leading-tight font-medium tracking-tight",
+        "mt-36 max-w-3xl text-4xl leading-tight font-medium tracking-tight",
         className
       )}
     >

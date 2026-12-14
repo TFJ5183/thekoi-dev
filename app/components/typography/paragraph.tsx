@@ -9,13 +9,13 @@ export default function Paragraph({
   className?: string
 }): React.JSX.Element {
   return (
-    <p
+    <div
       className={cn(
         className,
         "mt-3 max-w-3xl text-base leading-relaxed text-foreground/60"
       )}
     >
       {children}
-    </p>
+    </div>
   )
 }

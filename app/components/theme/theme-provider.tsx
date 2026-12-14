@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react"
+import { setFaviconColor } from "~/lib/utils"
 
 // Theme typ
 export const Theme = ["dark", "light", "system"] as const
@@ -68,6 +69,14 @@ export function ThemeProvider({
   // Applies flame color
   useEffect(() => {
     document.documentElement.dataset.flameColor = flameColor
+
+    const color = getComputedStyle(document.documentElement)
+      .getPropertyValue("--flame-main")
+      .trim()
+
+    if (color) {
+      setFaviconColor(color)
+    }
   }, [flameColor])
 
   // Saves theme

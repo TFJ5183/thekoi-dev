@@ -35,8 +35,8 @@ const games: Favorite[] = [
   {
     title: "Satisfactory",
     tagline:
-      "As long as my factory doesn't end up like Let's Game It Out's, I'm happy.",
-    note: "An amazing factory-building game with beautiful visuals... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
+      "Hey there, it’s Josh. Welcome to Let’s Game It Out.",
+    note: "An amazing factory-building game with beautiful visual... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
     image:
       "https://cdn2.steamgriddb.com/hero_thumb/35675fd71a153bf3baab29b904e525c8.jpg",
   },
@@ -47,21 +47,22 @@ const movies: Favorite[] = [
   {
     title: "Avatar",
     tagline: "You can kill us. But we'll just regroup in hell.",
-    note: "Probably the best visuals you'll ever get. Enjoy them while they last! I mean, there are three movies totalling around nine hours.",
+    note: "Probably the best visuals you'll ever get. Enjoy them while they last! Luckily, there are three movies, so that's about nine hours.",
     image:
       "https://lecinemaparadiso.co.uk/uploads/AVATAR%20%E2%80%93%20THE%20WAY%20OF%20THE%20WATER%20image.jpeg",
   },
   {
     title: "Gran Turismo",
-    tagline: "It might be a simulation for you, but its a fucking good one.",
-    note: "Im usally not the car guy, but damn this movie was fire.",
+    tagline: "It might be just a simulation for you, but it's a fucking good one.",
+    note: "I'm usually not the car guy, but damn this movie was fire.",
     image:
       "https://media.themoviedb.org/t/p/w533_and_h300_face/7qlvs1lasmOVBZ0o7h5qkg4J6bd.jpg",
   },
   {
     title: "In Time",
-    tagline: "Time is money",
-    note: "A sci-fi thriller set in a world where the time you have left is the price of everything.",
+    tagline:
+      "Were genetically engineered to stop aging at 25.",
+    note: "I'm not sure I'd want to live in this world, but time is money, and what happens when somebody breaks this system?",
     image:
       "https://media.themoviedb.org/t/p/w533_and_h300_face/pxL08w7Eq0vKrQ3mJzYp0VHGaKG.jpg",
   },

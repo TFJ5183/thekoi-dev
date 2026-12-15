@@ -11,8 +11,8 @@ export default function Paragraph({
   return (
     <div
       className={cn(
-        className,
-        "mt-3 max-w-3xl text-base leading-relaxed text-foreground/60"
+        "mt-3 max-w-3xl text-base leading-relaxed text-foreground/60",
+        className
       )}
     >
       {children}

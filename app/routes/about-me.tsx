@@ -34,8 +34,7 @@ const games: Favorite[] = [
   },
   {
     title: "Satisfactory",
-    tagline:
-      "Hey there, it’s Josh. Welcome to Let’s Game It Out.",
+    tagline: "Hey there, it’s Josh. Welcome to Let’s Game It Out.",
     note: "An amazing factory-building game with beautiful visual... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
     image:
       "https://cdn2.steamgriddb.com/hero_thumb/35675fd71a153bf3baab29b904e525c8.jpg",
@@ -53,18 +52,44 @@ const movies: Favorite[] = [
   },
   {
     title: "Gran Turismo",
-    tagline: "It might be just a simulation for you, but it's a fucking good one.",
+    tagline:
+      "It might be just a simulation for you, but it's a fucking good one.",
     note: "I'm usually not the car guy, but damn this movie was fire.",
     image:
-      "https://media.themoviedb.org/t/p/w533_and_h300_face/7qlvs1lasmOVBZ0o7h5qkg4J6bd.jpg",
+      "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSTK1hhJYDMF6P73VEpH9VbSva2bP_tRNHRmtbKhn1TQXxBxLPst_rramHXzPc",
   },
   {
     title: "In Time",
-    tagline:
-      "Were genetically engineered to stop aging at 25.",
+    tagline: "Were genetically engineered to stop aging at 25.",
     note: "I'm not sure I'd want to live in this world, but time is money, and what happens when somebody breaks this system?",
     image:
       "https://media.themoviedb.org/t/p/w533_and_h300_face/pxL08w7Eq0vKrQ3mJzYp0VHGaKG.jpg",
+  },
+]
+
+// Favorite quotes
+const quotes: Favorite[] = [
+  {
+    title: "A random cat",
+    tagline: "Bleh",
+    note: "I know why but I love this cat",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYwJbVTgfo2Fn8cvVQvuypklZ_JBuN2RKGSG87VFEVKPqfChtzb13s6kM&s=10",
+    imageClass: "object-[50%_40%]",
+  },
+  {
+    title: "Me",
+    tagline: "Fck",
+    note: "Properly me multiple times a day",
+    image: "https://media.tenor.com/DFfCL02_DCcAAAAe/cat-look.png",
+    imageClass: "object-[50%_50%]",
+  },
+  {
+    title: "WarGames",
+    tagline: "A strange game. The only winning move is not to play",
+    note: "I never thought I'd say this one day, but Tic-Tac-Toe and Atomic Warfare actually have a lot in common.",
+    image: "https://images.squarespace-cdn.com/content/v1/51ad3961e4b0ae1d9bf5b6f1/1736214863202-Z2LKOQ9YHSL3EW6UT34D/Cover-WarGames-1983.jpg",
+    imageClass: "object-[50%_20%]",
   },
 ]
 
@@ -120,19 +145,20 @@ export default function Page() {
         <ParagraphTitle>TL;DR</ParagraphTitle>
         <Paragraph>
           Software developer from Germany with bad humor and a strong interst in
-          science fiction.
+          science fiction and cats :3
         </Paragraph>
 
         {/* More detailed */}
         <ParagraphTitle>A little more about me</ParagraphTitle>
         <Paragraph>
-          Hi, I am TFJ (or TFJ5183 depending on the platform, sometimes TFJ2021
-          and no I am not born 2021), Ive picked up programming because i wanted
-          to create a minecraft project with a custom plugin. 3 Years later and
-          I work as Software developer (as a trainee for now).
+          Hey, I'm TFJ (or TFJ5183, depending on the platform, sometimes
+          TFJ2021. And no, I wasn't born in 2021). I got into programming
+          because I wanted to make a Minecraft project with a custom plugin.
+          Three years later, here I am working as a software developer (well, a
+          trainee for now).
         </Paragraph>
         <Paragraph>
-          I'm known for bad/dark humor and fun facts in my private environment.
+          I'm known among friends for my bad/dark humor and random fun facts.
         </Paragraph>
 
         {/* What I do/Projects */}
@@ -153,10 +179,10 @@ export default function Page() {
         {/* Designing */}
         <ParagraphSubTitle>Beyond the code</ParagraphSubTitle>
         <Paragraph>
-          Sometimes when I'm not coding a do a bit of desiging. This website
-          could be example. The most intense i've did was Minecraft texture
-          packs (very insane IK). But for real, create small designs for own
-          projects and try something in{" "}
+          Sometimes, when I'm not coding, I do a bit of designing. This website
+          is a good example. The most intense thing I've worked on was Minecraft
+          texture packs (pretty insane, I know). But for real, I like creating
+          little designs for my own projects and experimenting with{" "}
           <a
             href="https://caddis.app"
             target="_blank"
@@ -165,6 +191,7 @@ export default function Page() {
             CADDIS
             <ArrowUpRightIcon className="size-4" />
           </a>
+          .
         </Paragraph>
 
         {/* Favorites */}
@@ -172,6 +199,7 @@ export default function Page() {
         <div className="mt-6 flex flex-col gap-12">
           <FavoriteGroup title="Games" items={games} />
           <FavoriteGroup title="Movies" items={movies} />
+          <FavoriteGroup title="Quotes" items={quotes} />
         </div>
       </PageContainer>
       {/* Footer */}

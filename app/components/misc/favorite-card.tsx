@@ -1,3 +1,4 @@
+import { cn } from "cn"
 import { Card } from "~/components/ui/card"
 
 // Favorite entry
@@ -6,6 +7,7 @@ export type Favorite = {
   tagline: string
   note: string
   image: string
+  imageClass?: string
 }
 
 // One favorite card entry
@@ -14,13 +16,14 @@ export default function FavoriteCard({
   tagline,
   note,
   image,
+  imageClass
 }: Favorite) {
   return (
     <Card className="w-full gap-0 overflow-hidden rounded-2xl py-0 shadow-none transition hover:scale-102">
       {/* Artwork + title */}
-      <div className="relative isolate flex aspect-video flex-col justify-end bg-zinc-950 text-white">
+      <div className="relative isolate flex aspect-video flex-col justify-end overflow-hidden bg-zinc-950 text-white">
         <img
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
+          className={cn("absolute inset-0 -z-10 h-full w-full object-cover object-top", imageClass)}
           src={image}
           alt=""
           loading="lazy"

@@ -31,7 +31,6 @@ export function ImageViewer({
       <DialogTrigger asChild>
         <button
           type="button"
-          aria-label={`View ${alt} full screen`}
           className={cn(
             "group relative block cursor-zoom-in overflow-hidden rounded-md bg-transparent",
             className
@@ -45,6 +44,7 @@ export function ImageViewer({
               objectFit === "contain" ? "object-contain" : "object-cover"
             )}
           />
+          {/* Floating maximize */}
           <span className="absolute top-2 right-2 rounded bg-background/80 p-1 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
             <Maximize2 className="h-4 w-4" />
           </span>

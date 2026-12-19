@@ -1,6 +1,5 @@
 import { cn } from "cn"
 import {
-  ArrowUpRightIcon,
   CpuIcon,
   GpuIcon,
   HeadphonesIcon,
@@ -11,22 +10,14 @@ import {
   RectangleHorizontalIcon,
   type LucideIcon,
 } from "lucide-react"
-import { Link } from "react-router"
 import Footer from "~/components/layout/footer"
 import PageLayout from "~/components/layout/page-layout"
+import DevicesTable from "~/components/misc/devices-table"
 import PageHero from "~/components/misc/page-hero"
 import PageContainer from "~/components/typography/page-container"
 import PageTitle from "~/components/typography/page-title"
 import Paragraph from "~/components/typography/paragraph"
-import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
 import ParagraphTitle from "~/components/typography/paragraph-title"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "~/components/ui/carousel"
 import { ImageViewer } from "~/components/ui/image-viewer"
 import {
   Item,
@@ -56,12 +47,12 @@ const setupComponnents: SpecEntry[] = [
   },
   {
     title: "Keyboard",
-    name: "Hyperx alloy elite 2",
+    name: "HyperX Alloy Elite 2",
     icon: KeyboardIcon,
   },
   {
     title: "Mouse",
-    name: "Redragon M908",
+    name: "Redragon M980",
     icon: MouseIcon,
   },
   {
@@ -106,13 +97,19 @@ export default function Page() {
       <PageContainer top>
         {/* Setup */}
         <PageTitle>My setup</PageTitle>
-        <Paragraph>
-          Here's my everyday setup! A mix of gaming and productivity, with
-          everything I need for coding, gaming, and just chilling. Nothing too
-          fancy, just a setup I've put together to make my desk feel like my
-          own.
+        <Paragraph className="mb-2">
+          My little space where I probably spend to much time coding or playing
+          games. Most of the time I use my PC (see down below) but I also have
+          the option to connect a laptop with a single ( well technically there
+          are 2 but there bascially just one cable ) USB-C cable and I just can
+          switch the input on my monitor. Even the peripherals because the
+          monitor supports kvm.
         </Paragraph>
+        <Paragraph className="mb-2">Image from 15th Dezember 2026</Paragraph>
+
         <ImageViewer src="/images/pcSetup.jpg" alt="My current pc setup" />
+
+        {/* Setup specs */}
         <Paragraph className="grid w-full max-w-none grid-cols-6 gap-4">
           {setupComponnents.map((setup, index) => (
             <Item
@@ -133,27 +130,24 @@ export default function Page() {
             </Item>
           ))}
         </Paragraph>
+
         {/* PC */}
-        <ParagraphTitle>PC</ParagraphTitle>
-        <Paragraph>My main pc</Paragraph>
-        <Carousel className="w-full">
-          <CarouselContent>
-            {["images/pc1.jpg", "images/pc2.jpg"].map((image) => (
-              <CarouselItem>
-                <ImageViewer
-                  src={image}
-                  alt="My pc"
-                  objectFit="contain"
-                  className="h-200 w-full"
-                />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+        <ParagraphTitle>My PC</ParagraphTitle>
+        <Paragraph>
+          This is my current main PC. Powered by Zorin OS (Thanks Pinguin
+          Community). I got lucky that I bought and build this pc before the RAM
+          crises.
+        </Paragraph>
 
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+        {/* Pc image */}
+        <ImageViewer
+          src="/images/pc1.jpg"
+          alt="My pc"
+          objectFit="contain"
+          className="h-150 w-full"
+        />
 
+        {/* Pc specs */}
         <Paragraph className="flex w-full max-w-none gap-4">
           {specs.map((spec) => (
             <Item key={spec.title} variant="outline" className="flex-1">
@@ -166,49 +160,10 @@ export default function Page() {
           ))}
         </Paragraph>
 
-        {/* More detailed */}
-        <ParagraphTitle>A little more about me</ParagraphTitle>
-        <Paragraph>
-          Hi, I am TFJ (or TFJ5183 depending on the platform, sometimes TFJ2021
-          and no I am not born 2021), Ive picked up programming because i wanted
-          to create a minecraft project with a custom plugin. 3 Years later and
-          I work as Software developer (as a trainee for now).
-        </Paragraph>
-        <Paragraph>
-          I'm known for bad/dark humor and fun facts in my private environment.
-        </Paragraph>
-
-        {/* What I do/Projects */}
-        <ParagraphSubTitle>What I do</ParagraphSubTitle>
-        <Paragraph>
-          I spend most of my creative time writing software. And I do a lot
-          side-projects that may or may not never see the light of day. I try to
-          contribute to open-source projects from time to time.
-        </Paragraph>
-        <Paragraph>
-          Want to see what I've been working on? Take a look at my{" "}
-          <Link to="/projects" className="simple-link">
-            projects
-          </Link>
-          .
-        </Paragraph>
-
-        {/* Designing */}
-        <ParagraphSubTitle>Beyond the code</ParagraphSubTitle>
-        <Paragraph>
-          Sometimes when I'm not coding a do a bit of desiging. This website
-          could be example. The most intense i've did was Minecraft texture
-          packs (very insane IK). But for real, create small designs for own
-          projects and try something in{" "}
-          <a
-            href="https://caddis.app"
-            target="_blank"
-            className="inline-flex items-center gap-1 simple-link"
-          >
-            CADDIS
-            <ArrowUpRightIcon className="size-4" />
-          </a>
-        </Paragraph>
+        {/* Other devices */}
+        <ParagraphTitle>Other devices</ParagraphTitle>
+        <Paragraph>I've some other devices that I additionally use</Paragraph>
+        <DevicesTable />
       </PageContainer>
 
       {/* Footer */}

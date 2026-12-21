@@ -88,7 +88,8 @@ const quotes: Favorite[] = [
     title: "WarGames",
     tagline: "A strange game. The only winning move is not to play",
     note: "I never thought I'd say this one day, but Tic-Tac-Toe and Atomic Warfare actually have a lot in common.",
-    image: "https://images.squarespace-cdn.com/content/v1/51ad3961e4b0ae1d9bf5b6f1/1736214863202-Z2LKOQ9YHSL3EW6UT34D/Cover-WarGames-1983.jpg",
+    image:
+      "https://images.squarespace-cdn.com/content/v1/51ad3961e4b0ae1d9bf5b6f1/1736214863202-Z2LKOQ9YHSL3EW6UT34D/Cover-WarGames-1983.jpg",
     imageClass: "object-[50%_20%]",
   },
 ]

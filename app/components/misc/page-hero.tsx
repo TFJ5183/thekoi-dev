@@ -51,7 +51,7 @@ export default function PageHero({
         <div className="relative flex min-h-72 flex-col justify-between p-6 sm:min-h-80 sm:p-10">
           <div className="flex items-center justify-between">
             <Link to="/" className="text-xl font-black tracking-[-0.06em]">
-              TFJ.
+              TFJ<span className="text-flame-main">.</span>
             </Link>
           </div>
           <div className="pt-16">

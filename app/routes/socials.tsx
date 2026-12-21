@@ -92,7 +92,7 @@ export const pinterest: LinkEntry = {
   hidden: true,
 }
 
-// Pinterest
+// Wikipedia
 export const wikipedia: LinkEntry = {
   slug: "wikipedia",
   icon: SiWikipedia,
@@ -115,7 +115,7 @@ export const sourceCode: LinkEntry = {
   slug: "source-code",
   icon: SiGithub,
   name: "Source code",
-  target: "https://github.com/TFJ5183/portfolio3",
+  target: "https://github.com/TFJ5183/thekoi-dev",
   hidden: true,
 }
 

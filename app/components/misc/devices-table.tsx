@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+// Device Typ
 type Device = {
   name: string
   icon: LucideIcon
@@ -45,6 +46,7 @@ const devices: Device[] = [
   },
 ]
 
+// Component
 export function DevicesTable() {
   return (
     <div className="w-full overflow-hidden rounded-lg">

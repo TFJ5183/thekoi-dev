@@ -1,9 +1,8 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { RefreshCw } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
-
-import { Button } from "@/components/ui/button"
 import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
 import {
   Item,
@@ -13,9 +12,11 @@ import {
   ItemTitle,
 } from "~/components/ui/item"
 
+// API endpoints
 const BORED_API = "https://www.boredapi.com/api/activity"
 const NO_API = "https://naas.isalman.dev/no"
 
+// Activity API Response
 type ActivityResponse = {
   activity: string
   type: string
@@ -23,10 +24,12 @@ type ActivityResponse = {
   price: number
 }
 
+// NAAS API Response
 type NoResponse = {
   reason: string
 }
 
+// Card
 export function BoredomCard() {
   const [activity, setActivity] = useState<ActivityResponse | null>(null)
   const [no, setNo] = useState<string>("")
@@ -43,14 +46,16 @@ export function BoredomCard() {
         fetch(NO_API, { cache: "no-store" }),
       ])
 
+      // Failed
       if (!activityRes.ok || !noRes.ok) {
         throw new Error("The universe refused to cooperate.")
       }
 
+      // Read data
       const activityData: ActivityResponse = await activityRes.json()
-
       const noData: NoResponse = await noRes.json()
 
+      // Display data
       setActivity(activityData)
       setNo(noData.reason)
     } catch (err) {
@@ -106,9 +111,12 @@ export function BoredomCard() {
         </div>
       </div>
 
+      {/* Error */}
       {error && <p className="text-sm text-destructive">{error}</p>}
 
+      {/* Bottom item */}
       <Item variant="outline" className="mt-10">
+        {/* Powered by */}
         <ItemContent>
           <ItemTitle>Try another activity</ItemTitle>
           <ItemDescription>
@@ -134,6 +142,7 @@ export function BoredomCard() {
             Your productivity was never an option.
           </ItemDescription>
         </ItemContent>
+        {/* Reload button */}
         <ItemActions>
           <Button
             variant="secondary"
@@ -141,7 +150,7 @@ export function BoredomCard() {
             onClick={getRandomActivity}
             disabled={loading}
           >
-            <RefreshCw className={` ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={loading ? "animate-spin" : ""} />
           </Button>
         </ItemActions>
       </Item>

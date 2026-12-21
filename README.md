@@ -1,10 +1,14 @@
 # TFJ's Portfolio
 
-Personal portfolio of TFJ, an IT Specialist apprentice for Application Development.
+Personal portfolio of TFJ
 
 ## Overview
 
 This repository contains the source code for the personal portfolio of TFJ (thekoi.dev), built with React Router and React.
+
+## Preview
+![Main Page Preview](public/assets/socialPreview.png)
+![About Me Page Preview](public/assets/aboutMePreview.png)
 
 ### Core Technologies
 - **React Router**: Routing and production server.

@@ -1,5 +1,6 @@
 import type React from "react"
 
+// The page layout
 export default function PageLayout({
   children,
 }: {

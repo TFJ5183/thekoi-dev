@@ -4,6 +4,7 @@ import Flames from "@/components/misc/flames"
 import UltimateThemeMenu from "@/components/theme/ulimate-theme-menu"
 import MainHeader from "@/components/layout/main-header"
 
+// Main page flame hero
 export default function ScrollHero() {
   const hero = useRef<HTMLElement>(null)
   const card = useRef<HTMLDivElement>(null)
@@ -40,6 +41,8 @@ export default function ScrollHero() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
+
+    // Resize listener
     const onResize = () => {
       lastProgress = -1
       schedule()
@@ -47,6 +50,8 @@ export default function ScrollHero() {
     window.addEventListener("scroll", schedule, { passive: true })
     window.addEventListener("resize", onResize)
     update()
+
+    // Clean up
     return () => {
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", onResize)

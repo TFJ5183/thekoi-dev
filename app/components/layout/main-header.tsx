@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { forwardRef } from "react"
 import { Link, useLocation } from "react-router"
 
+// Main header for all pages
 const MainHeader = forwardRef<HTMLElement, { scrollReveal?: boolean }>(
   function MainHeader({ scrollReveal = false }, ref) {
     const { pathname } = useLocation()
@@ -38,6 +39,7 @@ const MainHeader = forwardRef<HTMLElement, { scrollReveal?: boolean }>(
       return pathName === currentPath ? "underline underline-offset-2" : ""
     }
 
+    // Display
     return (
       <nav
         ref={ref}

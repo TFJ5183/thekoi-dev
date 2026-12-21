@@ -1,5 +1,6 @@
 export { cn } from "cn"
 
+// Sets color of favicon
 export async function setFaviconColor(color: string) {
   if (typeof window === "undefined") return
 

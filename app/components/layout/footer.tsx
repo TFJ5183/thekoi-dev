@@ -3,6 +3,7 @@ import type React from "react"
 import EndOfPage from "~/components/misc/end-of-page"
 import PageContainer from "~/components/typography/page-container"
 
+// Page footer
 export default function Footer({
   children,
   className,

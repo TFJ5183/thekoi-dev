@@ -3,6 +3,7 @@ import Flames from "~/components/misc/flames"
 import MainHeader from "~/components/layout/main-header"
 import { Link } from "react-router"
 
+// Sub-Main page flame hero
 export default function PageHero({
   title,
   label,

@@ -16,6 +16,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "~/components/ui/collapsible"
+import { discord } from "~/routes/socials"
 
 // Page meta
 export function meta() {
@@ -32,10 +33,18 @@ const games: Favorite[] = [
     image:
       "https://images-2.gog-statics.com/018db615054107f86eb5e980f418e63f3c3c7e11c55c2e561424e29c070f2d90.jpg",
   },
+  /*
+  {
+    title: "Minecraft",
+    tagline: "Technoblade never dies.",
+    note: "The classic isn't it. Started playing 2021. Was more the PVPer in the early days than switched to command-blocks and than plugins.",
+    image: "https://cdn.mos.cms.futurecdn.net/37zDxk3e354kuJtvTJx3EG.jpg",
+  },
+ */
   {
     title: "Satisfactory",
     tagline: "Hey there, it’s Josh. Welcome to Let’s Game It Out.",
-    note: "An amazing factory-building game with beautiful visual... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
+    note: "An amazing factory-building game with beautiful visuals... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
     image:
       "https://cdn2.steamgriddb.com/hero_thumb/35675fd71a153bf3baab29b904e525c8.jpg",
   },
@@ -72,7 +81,7 @@ const quotes: Favorite[] = [
   {
     title: "A random cat",
     tagline: "Bleh",
-    note: "I know why but I love this cat",
+    note: "I don't know why, but I love this cat",
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYwJbVTgfo2Fn8cvVQvuypklZ_JBuN2RKGSG87VFEVKPqfChtzb13s6kM&s=10",
     imageClass: "object-[50%_40%]",
@@ -80,7 +89,7 @@ const quotes: Favorite[] = [
   {
     title: "Me",
     tagline: "Fck",
-    note: "Properly me multiple times a day",
+    note: "Probably me multiple times a day",
     image: "https://media.tenor.com/DFfCL02_DCcAAAAe/cat-look.png",
     imageClass: "object-[50%_50%]",
   },
@@ -137,16 +146,8 @@ export default function Page() {
         {/* Title */}
         <PageTitle>Someone on the internet.</PageTitle>
         <Paragraph>
-          A glimpse into my interests, and experiences. Get to know the person
-          behind the projects, what inspires me, and the things that shape the
-          way I think and create.
-        </Paragraph>
-
-        {/* TL;DR */}
-        <ParagraphTitle>TL;DR</ParagraphTitle>
-        <Paragraph>
-          Software developer from Germany with bad humor and a strong interst in
-          science fiction and cats :3
+          Software developer from Germany with bad humor and a strong interest
+          in science fiction and cats :3
         </Paragraph>
 
         {/* More detailed */}
@@ -165,8 +166,8 @@ export default function Page() {
         {/* What I do/Projects */}
         <ParagraphSubTitle>What I do</ParagraphSubTitle>
         <Paragraph>
-          I spend most of my creative time writing software. And I do a lot
-          side-projects that may or may not never see the light of day. I try to
+          I spend most of my creative time writing software. And I do a lot side
+          projects that may or may not never see the light of day. I try to
           contribute to open-source projects from time to time.
         </Paragraph>
         <Paragraph>
@@ -193,6 +194,67 @@ export default function Page() {
             <ArrowUpRightIcon className="size-4" />
           </a>
           .
+        </Paragraph>
+
+        {/* Communities */}
+        <Paragraph>
+          Even though I'm a bit active in the furry and femboy communities, I'm
+          not one (yet) 👀
+        </Paragraph>
+
+        {/* Imporant for interactions */}
+        <ParagraphTitle>Interaction with Me</ParagraphTitle>
+        <Paragraph>
+          If you would like to interact with me, I would be happy, but please be
+          aware of the following:
+        </Paragraph>
+
+        {/* No Hello and dont ask to ask */}
+        <ParagraphSubTitle className="flex gap-2">
+          <a
+            href="https://nohello.net/en/"
+            target="_blank"
+            className="simple-link"
+          >
+            No Hello
+          </a>
+          &
+          <a
+            href="https://dontasktoask.com/"
+            target="_blank"
+            className="simple-link"
+          >
+            Don't Ask to Ask
+          </a>
+        </ParagraphSubTitle>
+        <Paragraph>
+          If you have a question, please feel free to ask it right away. No need
+          to start with just a "Hi" or "Hey, can somebody help me?" It's not
+          that I don't like being greeted, and I'm happy to help, but the more
+          context you provide upfront, the easier it is for me to help you
+          without having to ask for more information.
+        </Paragraph>
+
+        {/* Politics */}
+        <ParagraphSubTitle>Politics and Opinions</ParagraphSubTitle>
+        <Paragraph>
+          Politics, I know it's a difficult topic. My only advice is that we
+          should remember the darkest chapter of our history and never let it
+          repeat itself.
+        </Paragraph>
+        <Paragraph>
+          If you've got an opinion, which I hope you do, feel free to share it!
+          That's what free speech is all about. I'm open to different opinions,
+          as long as you don't try to shove yours down my throat. I love
+          discussing all sorts of topics, as long as we can have a constructive
+          conversation about them.
+        </Paragraph>
+
+        {/* Hit me up */}
+        <ParagraphSubTitle>Hit me up</ParagraphSubTitle>
+        <Paragraph>
+          If you would like to interact with me, just hit me up on Discord (
+          {discord.username}).
         </Paragraph>
 
         {/* Favorites */}

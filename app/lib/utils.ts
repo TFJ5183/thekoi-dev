@@ -32,3 +32,10 @@ export async function setFaviconColor(color: string) {
   link.href = url
   link.dataset.blobUrl = url
 }
+
+// Gets value of a meta
+export function getMetaValue(name: string): string | null | undefined {
+  return document
+    .querySelector(`meta[${name}]`)
+    ?.getAttribute(name);
+}

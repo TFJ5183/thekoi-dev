@@ -6,4 +6,7 @@ export default [
   route("about-me", "routes/about-me.tsx"),
   route("projects", "routes/projects.tsx"),
   route("setup", "routes/setup.tsx"),
+  route("webring", "routes/webring.tsx"),
+  // Hidden
+  route("fun-facts", "routes/fun-facts.tsx"),
 ] satisfies RouteConfig

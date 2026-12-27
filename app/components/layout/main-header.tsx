@@ -32,6 +32,10 @@ const MainHeader = forwardRef<HTMLElement, { scrollReveal?: boolean }>(
         target: "/socials",
         display: "Socials",
       },
+      {
+        target: "/webring",
+        display: "Webring",
+      },
     ]
 
     // Additional classes if on this page

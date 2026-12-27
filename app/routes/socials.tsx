@@ -135,7 +135,13 @@ export const portfolioLinks: LinkEntry[] = [
 
 // Page meta
 export function meta() {
-  return [{ title: "My socials | The koi [dot] dev" }]
+  return [
+    { title: "My socials | The koi [dot] dev" },
+    {
+      wikipedia:
+        "https://en.wikipedia.org/wiki/List_of_most_popular_social_platforms",
+    },
+  ]
 }
 
 // Page

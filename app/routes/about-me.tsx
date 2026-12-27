@@ -20,7 +20,10 @@ import { discord } from "~/routes/socials"
 
 // Page meta
 export function meta() {
-  return [{ title: "About me | The koi [dot] dev" }]
+  return [
+    { title: "About me | The koi [dot] dev" },
+    { wikipedia: "https://en.wikipedia.org/wiki/Wikipedia:About_you" },
+  ]
 }
 
 // Favorite games
@@ -160,7 +163,8 @@ export default function Page() {
           trainee for now).
         </Paragraph>
         <Paragraph>
-          I'm known among friends for my bad/dark humor and random fun facts.
+          I'm known among my friends for being a Wikipedia enthusiast, my
+          bad/dark humor, and my random fun facts.
         </Paragraph>
 
         {/* What I do/Projects */}

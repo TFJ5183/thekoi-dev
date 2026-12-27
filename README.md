@@ -1,28 +1,31 @@
 # TFJ's Portfolio
 
-Personal portfolio of TFJ, an IT Specialist apprentice for Application Development.
+Personal portfolio of TFJ
 
 ## Overview
 
-This repository contains the source code for the personal portfolio of TFJ (thekoi.dev). It is a static site built with Astro and React, featuring a clean interface and project highlights.
+This repository contains the source code for the personal portfolio of TFJ (thekoi.dev), built with React Router and React.
+
+## Preview
+![Main Page Preview](public/assets/socialPreview.png)
+![About Me Page Preview](public/assets/aboutMePreview.png)
 
 ### Core Technologies
-- **Astro**: Static site generation.
+- **React Router**: Routing and production server.
 - **React**: Component-based UI.
 - **Tailwind CSS v4**: Utility-first styling.
 - **shadcn/ui**: Component library.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) (v18.17.1 or higher recommended)
-- [npm](https://www.npmjs.com/) (Standard package manager used)
+- [Bun](https://bun.sh/) (1.3 or later)
 
 ## Getting Started
 
 ### Installation
 
 ```bash
-npm install
+bun install --frozen-lockfile
 ```
 
 ### Local Development
@@ -30,39 +33,38 @@ npm install
 Start the development server:
 
 ```bash
-npm run dev
+bun run --bun dev
 ```
 
-The site will be available at `http://localhost:4321`.
+The development server prints its local URL on startup.
 
 ### Production Build
 
 Build the production-ready site:
 
 ```bash
-npm run build
+bun run --bun build
 ```
 
-The output will be in the `dist/` directory.
+The output will be in the `build/` directory.
 
 ### Preview Build
 
 Preview the production build locally:
 
 ```bash
-npm run preview
+bun run --bun start
 ```
 
 ## Scripts
 
 | Script              | Description                                |
 |:--------------------|:-------------------------------------------|
-| `npm run dev`       | Starts the Astro development server        |
-| `npm run build`     | Builds the project for production          |
-| `npm run preview`   | Previews the build locally                 |
-| `npm run lint`      | Runs ESLint for code quality               |
-| `npm run format`    | Formats code using Prettier                |
-| `npm run typecheck` | Runs Astro check and TypeScript validation |
+| `bun run dev`       | Starts the development server              |
+| `bun run build`     | Builds the project for production          |
+| `bun run start`     | Serves the production build                |
+| `bun run format`    | Formats code using Prettier                |
+| `bun run typecheck` | Generates route types and checks TypeScript |
 
 
 ## Testing
@@ -74,16 +76,11 @@ There are currently no automated tests configured for this project.
 ```text
 .
 ├── public/          # Static assets (images, fonts, etc.)
-├── src/
-│   ├── components/  # React and Astro components
-│   │   ├── custom/  # Custom project-specific components
-│   │   └── ui/      # shadcn/ui components
-│   ├── hooks/       # Custom React hooks
-│   ├── layouts/     # Page layouts
-│   ├── lib/         # Utility functions
-│   ├── pages/       # Routes (Astro file-based routing)
-│   └── styles/      # Global CSS and Tailwind configurations
-├── astro.config.mjs # Astro configuration
+├── app/
+│   ├── components/  # React and shadcn/ui components
+│   ├── routes/      # React Router routes
+│   └── app.css      # Global styles and accent colors
+├── react-router.config.ts # React Router configuration
 ├── components.json  # shadcn/ui configuration
 ├── package.json     # Project dependencies and scripts
 └── tsconfig.json    # TypeScript configuration
@@ -95,10 +92,10 @@ This project is licensed under [MIT LICENSE](LICENSE)
 
 ## Component Library (shadcn/ui)
 
-This project uses `shadcn/ui` for its component library. Components are located in `src/components/ui`.
+This project uses `shadcn/ui` for its component library. Components are located in `app/components/ui`.
 
 To add new components, use the shadcn CLI:
 
 ```bash
-npx shadcn@latest add [component-name]
+bunx shadcn@latest add [component-name]
 ```

@@ -1,6 +1,4 @@
-import { cn } from "cn"
-import { ArrowUpRightIcon, ChevronLeftIcon } from "lucide-react"
-import { useState } from "react"
+import { ArrowUpRightIcon } from "lucide-react"
 import { Link } from "react-router"
 import Footer from "~/components/layout/footer"
 import PageLayout from "~/components/layout/page-layout"
@@ -11,11 +9,6 @@ import PageTitle from "~/components/typography/page-title"
 import Paragraph from "~/components/typography/paragraph"
 import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
 import ParagraphTitle from "~/components/typography/paragraph-title"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "~/components/ui/collapsible"
 import { discord } from "~/routes/socials"
 
 // Page meta
@@ -33,23 +26,18 @@ const games: Favorite[] = [
     tagline:
       "So many died to save one life. Sure as hell hope it was worth it.",
     note: "Had a life crisis while playing it. 11/10, would play again and recommend it to everyone. Even with this launch, it's a masterpiece.",
-    image:
-      "https://images-2.gog-statics.com/018db615054107f86eb5e980f418e63f3c3c7e11c55c2e561424e29c070f2d90.jpg",
   },
   /*
   {
     title: "Minecraft",
     tagline: "Technoblade never dies.",
     note: "The classic isn't it. Started playing 2021. Was more the PVPer in the early days than switched to command-blocks and than plugins.",
-    image: "https://cdn.mos.cms.futurecdn.net/37zDxk3e354kuJtvTJx3EG.jpg",
   },
  */
   {
     title: "Satisfactory",
     tagline: "Hey there, it’s Josh. Welcome to Let’s Game It Out.",
     note: "An amazing factory-building game with beautiful visuals... WHY IS MY CONCRETE ALREADY RUNNING OUT AGAIN?!",
-    image:
-      "https://cdn2.steamgriddb.com/hero_thumb/35675fd71a153bf3baab29b904e525c8.jpg",
   },
 ]
 
@@ -59,23 +47,17 @@ const movies: Favorite[] = [
     title: "Avatar",
     tagline: "You can kill us. But we'll just regroup in hell.",
     note: "Probably the best visuals you'll ever get. Enjoy them while they last! Luckily, there are three movies, so that's about nine hours.",
-    image:
-      "https://lecinemaparadiso.co.uk/uploads/AVATAR%20%E2%80%93%20THE%20WAY%20OF%20THE%20WATER%20image.jpeg",
   },
   {
     title: "Gran Turismo",
     tagline:
       "It might be just a simulation for you, but it's a fucking good one.",
     note: "I'm usually not the car guy, but damn this movie was fire.",
-    image:
-      "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSTK1hhJYDMF6P73VEpH9VbSva2bP_tRNHRmtbKhn1TQXxBxLPst_rramHXzPc",
   },
   {
     title: "In Time",
     tagline: "Were genetically engineered to stop aging at 25.",
     note: "I'm not sure I'd want to live in this world, but time is money, and what happens when somebody breaks this system?",
-    image:
-      "https://media.themoviedb.org/t/p/w533_and_h300_face/pxL08w7Eq0vKrQ3mJzYp0VHGaKG.jpg",
   },
 ]
 
@@ -85,52 +67,43 @@ const quotes: Favorite[] = [
     title: "A random cat",
     tagline: "Bleh",
     note: "I don't know why, but I love this cat",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYwJbVTgfo2Fn8cvVQvuypklZ_JBuN2RKGSG87VFEVKPqfChtzb13s6kM&s=10",
-    imageClass: "object-[50%_40%]",
   },
   {
     title: "Me",
     tagline: "Fck",
     note: "Probably me multiple times a day",
-    image: "https://media.tenor.com/DFfCL02_DCcAAAAe/cat-look.png",
-    imageClass: "object-[50%_50%]",
   },
   {
     title: "WarGames",
     tagline: "A strange game. The only winning move is not to play",
     note: "I never thought I'd say this one day, but Tic-Tac-Toe and Atomic Warfare actually have a lot in common.",
-    image:
-      "https://images.squarespace-cdn.com/content/v1/51ad3961e4b0ae1d9bf5b6f1/1736214863202-Z2LKOQ9YHSL3EW6UT34D/Cover-WarGames-1983.jpg",
-    imageClass: "object-[50%_20%]",
   },
 ]
 
 // One favorite group
-function FavoriteGroup({ title, items }: { title: string; items: Favorite[] }) {
-  const [isOpen, setIsOpen] = useState(true)
+function FavoriteGroup({
+  title,
+  items,
+  switchQuote,
+}: {
+  title: string
+  switchQuote?: boolean
+  items: Favorite[]
+}) {
   return (
     <section>
-      <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-        <CollapsibleTrigger className="flex w-full cursor-pointer flex-row items-center justify-between">
-          <ParagraphSubTitle className="mt-0">{title}</ParagraphSubTitle>
-          <ChevronLeftIcon
-            className={cn("transition", isOpen && "-rotate-90")}
-          />
-        </CollapsibleTrigger>
+      <ParagraphSubTitle className="mt-0">{title}</ParagraphSubTitle>
 
-        <CollapsibleContent>
-          <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <li key={item.title} className="flex">
-                <div className="flex w-full">
-                  <FavoriteCard {...item} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </CollapsibleContent>
-      </Collapsible>
+      <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <li
+            key={item.title}
+            className="row-span-2 grid grid-rows-subgrid gap-0"
+          >
+            <FavoriteCard switchQuote={switchQuote} {...item} />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -263,10 +236,13 @@ export default function Page() {
 
         {/* Favorites */}
         <ParagraphTitle>Favorites...</ParagraphTitle>
+        <Paragraph className="border-l-2 px-3 py-1 border-border">
+         Hover cards for more details :)
+        </Paragraph>
         <div className="mt-6 flex flex-col gap-12">
           <FavoriteGroup title="Games" items={games} />
           <FavoriteGroup title="Movies" items={movies} />
-          <FavoriteGroup title="Quotes" items={quotes} />
+          <FavoriteGroup title="Quotes" items={quotes} switchQuote={true} />
         </div>
       </PageContainer>
       {/* Footer */}

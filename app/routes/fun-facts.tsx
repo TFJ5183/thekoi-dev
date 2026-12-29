@@ -5,7 +5,7 @@ import PageHero from "~/components/misc/page-hero"
 import PageContainer from "~/components/typography/page-container"
 import PageTitle from "~/components/typography/page-title"
 import Paragraph from "~/components/typography/paragraph"
-import ParagraphSubTitle from "~/components/typography/paragraph-subtitle"
+import ParagraphTitle from "~/components/typography/paragraph-title"
 
 // Page meta
 export function meta() {
@@ -32,21 +32,21 @@ export default function Page() {
         </Paragraph>
 
         {/* Fire theme picker */}
-        <ParagraphSubTitle>Fire Theme-picker</ParagraphSubTitle>
+        <ParagraphTitle>Fire Theme-picker</ParagraphTitle>
         <Paragraph>
           You can select a color schema for the fire using the dropdown in the
           theme picker. The favicon actually changes accordingly
         </Paragraph>
 
         {/* v4.0 */}
-        <ParagraphSubTitle>Version 4.0</ParagraphSubTitle>
+        <ParagraphTitle>Version 4.0</ParagraphTitle>
         <Paragraph>
           This is the 4th version of my portolio. Ive switched from npm and
           astro to vite with react router and bun.
         </Paragraph>
 
         {/* Wikipedia link */}
-        <ParagraphSubTitle>Wikipedia links</ParagraphSubTitle>
+        <ParagraphTitle>Wikipedia links</ParagraphTitle>
         <Paragraph>
           On some pages, there's a more or less relevant link to a Wikipedia
           article related to the page's content.

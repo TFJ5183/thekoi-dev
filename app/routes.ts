@@ -9,4 +9,5 @@ export default [
   route("webring", "routes/webring.tsx"),
   // Hidden
   route("fun-facts", "routes/fun-facts.tsx"),
+  route("*", "routes/404.tsx"),
 ] satisfies RouteConfig
